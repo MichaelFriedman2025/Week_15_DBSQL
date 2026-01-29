@@ -1,0 +1,20 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api-sql
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: api-sql
+  template:
+    metadata:
+      labels:
+        app: api-sql
+    spec:
+      containers:
+      - name: api
+        image: michaelfriedman1/sql-api:v1
+        ports:
+        - containerPort: 8000
